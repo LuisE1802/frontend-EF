@@ -1,0 +1,8 @@
+<h2 mat-dialog-title>¿Está seguro que desea eliminar el elemento seleccionado?</h2>
+<mat-dialog-content class="mat-typography">
+  <p>La información de perderá definitivamente en la base de datos</p>
+  </mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button matButton mat-dialog-close>No</button>
+  <button matButton [mat-dialog-close]="true" cdkFocusInitial>Si</button>
+</mat-dialog-actions>

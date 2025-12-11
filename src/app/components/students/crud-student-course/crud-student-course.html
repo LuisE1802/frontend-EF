@@ -1,0 +1,106 @@
+<h3>Registrar Cursos de un Estudiante</h3>
+<br>
+<!--Alternativa sin FormGroup-->
+<div style="font-size: larger;">
+    <span style="font-weight: bold; ">Id: </span>
+    <mat-label>{{studentId}}</mat-label>
+        <span>&nbsp;&nbsp;</span>
+    <mat-label style="font-weight: bold;">Nombre: </mat-label>
+    <mat-label>{{studentDTO.name}}</mat-label>
+    <br>
+        <mat-label style="font-weight: bold;">Carrera: </mat-label>
+    <mat-label>{{studentDTO.majorName}}</mat-label>
+</div>
+
+<!--Alternativa con FormGroup-->
+<!--
+<form [formGroup]="studentForm">
+        <mat-form-field>
+            <mat-label>Id</mat-label>
+            <input matInput formControlName="id" readonly="true"> 
+        </mat-form-field>
+        <span>&nbsp;&nbsp;</span>
+        <mat-form-field>
+            <mat-label>Nombre</mat-label>
+            <input matInput formControlName="name" readonly="true"> 
+        </mat-form-field>
+        <span>&nbsp;&nbsp;</span>
+        <mat-form-field>
+            <mat-label>Carrera</mat-label>
+            <input matInput formControlName="majorName" readonly="true"> 
+        </mat-form-field>
+</form>
+-->
+<br>
+
+
+<hr>
+<br>
+<span style="font-weight: bold;">Registrar los cursos del Estudiante: </span>
+<br>
+<form [formGroup]="addEditForm">
+
+        <mat-form-field>
+            <mat-label>Cursos</mat-label>
+            <mat-select formControlName="courseId">
+                <mat-option *ngFor="let course of courses" [value]="course.id">{{course.name}}</mat-option>
+            </mat-select>    
+        </mat-form-field>
+<span>&nbsp;&nbsp;</span>
+
+        <mat-form-field>
+            <mat-label>Ciclo</mat-label>
+            <input matInput formControlName="academicTerm" placeholder="Ingrese el ciclo"> 
+        </mat-form-field>
+<span>&nbsp;&nbsp;</span>
+
+        <mat-form-field>
+            <mat-label>Nota</mat-label>
+            <input matInput formControlName="grade" placeholder="Ingrese la nota"> 
+        </mat-form-field>
+<span>&nbsp;&nbsp;</span>
+        
+        <button mat-flat-button (click)="RegistrarCurso()" >Registrar</button>
+</form>
+
+<table mat-table [dataSource]="dsEstudiantesCursos" >
+
+    <ng-container matColumnDef="id">
+        <th mat-header *matHeaderCellDef>Id</th>
+        <td mat-cell *matCellDef="let element" >{{element.id}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="courseId">
+        <th mat-header *matHeaderCellDef>Id Curso</th>
+        <td mat-cell *matCellDef="let element" >{{element.courseId}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="courseName">
+        <th mat-header *matHeaderCellDef>Nombre de Curso</th>
+        <td mat-cell *matCellDef="let element" >{{element.courseName}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="academicTerm">
+        <th mat-header *matHeaderCellDef>Ciclo</th>
+        <td mat-cell *matCellDef="let element" >{{element.academicTerm}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="grade">
+        <th mat-header *matHeaderCellDef>Nota</th>
+        <td mat-cell *matCellDef="let element" >{{element.grade}}</td>
+    </ng-container>
+
+
+    <ng-container matColumnDef="actions">
+        <th mat-header *matHeaderCellDef>Opciones</th>
+        <td mat-cell *matCellDef="let element" >
+            <a style="cursor: pointer;" (click)="deleteStudentCourse(element.id)"><mat-icon>delete</mat-icon></a>             
+        </td>
+    </ng-container>
+
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns:displayedColumns;"></tr>
+
+
+</table>

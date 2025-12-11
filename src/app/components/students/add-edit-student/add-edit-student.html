@@ -1,0 +1,50 @@
+<h3>Agregar un Estudiante</h3>
+<br>
+<form [formGroup]="addEditForm">
+
+<mat-form-field>
+    <mat-label>Id</mat-label>
+    <input matInput formControlName="id" readonly="true"> 
+</mat-form-field>
+<br>
+<mat-form-field>
+    <mat-label>Nombre</mat-label>
+    <input matInput formControlName="name" placeholder="Ingrese un nombre"> 
+</mat-form-field>
+<br>
+<mat-form-field>
+    <mat-label>Ciudad</mat-label>
+    <input matInput formControlName="city" placeholder="Ingrese una ciudad"> 
+</mat-form-field>
+<br>
+<mat-form-field>
+    <mat-label>Creditos</mat-label>
+    <input matInput formControlName="credits" placeholder="Ingrese la cantidad de creditos"> 
+</mat-form-field>
+<br>
+
+<mat-form-field>
+    <mat-label>Facultad</mat-label>
+    <mat-select formControlName="facultyId" (selectionChange)="CargarCarreras($event)" >
+        <mat-option *ngFor="let faculty of faculties" [value]="faculty.id">{{faculty.name}}</mat-option>
+    </mat-select>
+    
+</mat-form-field>
+
+<br>
+<mat-form-field>
+    <mat-label>Carrera</mat-label>
+    <mat-select formControlName="majorId">
+        <mat-option *ngFor="let major of majors" [value]="major.id">{{major.name}}</mat-option>
+    </mat-select>
+    
+</mat-form-field>
+
+
+
+
+</form>
+<br>
+<button mat-raised-button routerLink="/student-list" >Cancelar</button>
+ | 
+<button mat-raised-button (click)="Grabar()" >Grabrar</button>

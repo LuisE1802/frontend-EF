@@ -1,0 +1,66 @@
+<h3>Agregar una Facultad</h3>
+<br>
+<form [formGroup]="addEditForm">
+
+<mat-form-field>
+    <mat-label>Id</mat-label>
+    <input matInput formControlName="id" readonly="true"> 
+</mat-form-field>
+<br>
+<mat-form-field>
+    <mat-label>Nombre</mat-label>
+    <input matInput formControlName="name" placeholder="Ingrese un nombre"> 
+</mat-form-field>
+<span *ngIf="this.addEditForm.get('name')?.hasError('required')  && 
+                  this.addEditForm.get('name')?.touched"  
+       style="color: red;" >Este campo es requerido</span>
+    <span *ngIf="this.addEditForm.get('name')?.hasError('minlength')  && 
+                  this.addEditForm.get('name')?.touched"  
+       style="color: red;" >Este campo necesita como minimo 4 caracteres</span>
+<br>
+<mat-form-field>
+    <mat-label>Director</mat-label>
+    <input matInput formControlName="director" placeholder="Ingrese un director"> 
+        <span *ngIf="this.addEditForm.get('director')?.hasError('required')  && 
+                  this.addEditForm.get('director')?.touched"  
+       style="color: red;" >Este campo es requerido</span>
+</mat-form-field>
+<br>
+<mat-checkbox matInput formControlName="active">¿Habilitado?</mat-checkbox>
+
+<br>
+
+<!--
+<mat-form-field>
+    <mat-label>Fecha de Fundación</mat-label>
+    <input matInput formControlName="foundationDate"> 
+</mat-form-field>
+-->
+
+
+<mat-form-field>
+  <mat-label>Fecha de Fundación</mat-label>
+  <input matInput [matDatepicker]="picker" formControlName="foundationDate">
+  <mat-hint>MM/DD/YYYY</mat-hint>
+  <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+  <mat-datepicker #picker></mat-datepicker>
+</mat-form-field>
+<br>
+<br>
+  <mat-label><b>Logotipo</b></mat-label>
+  <br>
+  <input type="file" formControlName="logo" (change)="ActualizaLogo($event)" accept="image/jpeg, image/png">
+  <br>
+  <span>Ruta: {{rutaLogo}}</span>
+  <br>
+  <img width="100" height="100" [src]="base64Logo" >
+
+<br>
+
+
+
+</form>
+<br>
+<button mat-raised-button routerLink="/faculty-list" >Cancelar</button>
+ | 
+<button mat-flat-button (click)="Grabar()"  >Grabrar</button>

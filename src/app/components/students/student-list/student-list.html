@@ -1,0 +1,53 @@
+<h3>Lista de Estudiantes</h3>
+<br>
+
+<mat-form-field>
+  <mat-label>Filter</mat-label>
+  <input matInput (keyup)="applyFilter($event)" placeholder="Ex. ium" #input>
+</mat-form-field>
+
+<br>
+<button mat-raised-button routerLink="/student-add" >Agregar Estudiante</button>
+<table mat-table [dataSource]="dsEstudiantes" >
+
+    <ng-container matColumnDef="id">
+        <th mat-header *matHeaderCellDef>Id</th>
+        <td mat-cell *matCellDef="let element" >{{element.id}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="name">
+        <th mat-header *matHeaderCellDef>Nombre</th>
+        <td mat-cell *matCellDef="let element" >{{element.name}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="city">
+        <th mat-header *matHeaderCellDef>Ciudad</th>
+        <td mat-cell *matCellDef="let element" >{{element.city}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="credits">
+        <th mat-header *matHeaderCellDef>Créditos</th>
+        <td mat-cell *matCellDef="let element" >{{element.credits}}</td>
+    </ng-container>
+
+    <ng-container matColumnDef="majorName">
+        <th mat-header *matHeaderCellDef>Carrera</th>
+        <td mat-cell *matCellDef="let element" >{{element.majorName}}</td>
+    </ng-container>
+
+
+    <ng-container matColumnDef="actions">
+        <th mat-header *matHeaderCellDef>Opciones</th>
+        <td mat-cell *matCellDef="let element" >
+            <a style="cursor: pointer;" (click)="deleteStudent(element.id)"><mat-icon>delete</mat-icon></a> 
+            <a routerLink="/student-edit/{{element.id}}"><mat-icon>edit</mat-icon></a>
+            <a routerLink="/student-course-crud/{{element.id}}"><mat-icon>search</mat-icon></a>
+        </td>
+    </ng-container>
+
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns:displayedColumns;"></tr>
+
+
+</table>
